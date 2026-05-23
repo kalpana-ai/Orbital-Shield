@@ -1,0 +1,104 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Deep space background with subtle grid */
+.app-shell {
+  font-family: var(--font-sans);
+  background-color: #020617;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(139, 92, 246, 0.08), transparent),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+}
+
+/* Glass-style panels used across the dashboard */
+.panel {
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+    0 4px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(51 65 85) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(51 65 85);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Conjunction alert glow animations */
+@keyframes alert-pulse-high {
+  0%,
+  100% {
+    box-shadow:
+      0 0 8px rgba(239, 68, 68, 0.35),
+      inset 0 0 12px rgba(239, 68, 68, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(239, 68, 68, 0.75),
+      inset 0 0 20px rgba(239, 68, 68, 0.12);
+  }
+}
+
+@keyframes alert-pulse-medium {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+  }
+}
+
+@keyframes alert-pulse-low {
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(234, 179, 8, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.35);
+  }
+}
+
+.alert-glow-high {
+  animation: alert-pulse-high 1.2s ease-in-out infinite;
+}
+
+.alert-glow-medium {
+  animation: alert-pulse-medium 1.8s ease-in-out infinite;
+}
+
+.alert-glow-low {
+  animation: alert-pulse-low 2.4s ease-in-out infinite;
+}

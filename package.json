@@ -1,0 +1,10 @@
+{
+  "name": "orbital-shield",
+  "private": true,
+  "scripts": {
+    "valkey": "docker compose up -d",
+    "valkey:stop": "docker compose down",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  }
+}
